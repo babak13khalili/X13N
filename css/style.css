@@ -131,7 +131,8 @@ button {
   z-index: 2;
   display: flex;
   justify-content: space-between;
-  width: calc(min(94vw, 42rem) + 4rem);
+  /* ~7rem outside each side of the column, but never past the screen edge. */
+  width: min(calc(100vw - 1rem), calc(min(94vw, 42rem) + 14rem));
   transform: translate(-50%, -50%);
   pointer-events: none;
 }
