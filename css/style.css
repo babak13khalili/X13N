@@ -3,9 +3,9 @@
   --text: #f3f3f3;
   --muted: #9a9a9a;
   --line: #4a4a4a;
-  /* Accent: cyan, used for bullets, the active nav square and language. */
-  --accent: #64d2ff;
-  --accent-bright: #9ae3ff;
+  /* Accent: vivid blue, used for bullets, the active nav square and language. */
+  --accent: #1e90ff;
+  --accent-bright: #5aafff;
   /* Previous accent (Apple Notes–style yellow), kept for reference:
      --accent: #ffd60a;
      --accent-bright: #ffec4d; */
