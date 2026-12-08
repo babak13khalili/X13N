@@ -126,7 +126,8 @@ button {
    row flips and the browser mirrors the glyphs, so they still point outward. */
 .section-arrows {
   position: fixed;
-  top: 50%;
+  /* Optical centre: a touch above the true middle, which reads as low. */
+  top: 46%;
   left: 50%;
   z-index: 2;
   display: flex;
@@ -138,7 +139,11 @@ button {
 }
 
 .nav-arrow {
-  padding: 0.6rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
   color: var(--muted);
   font-size: 0.8rem;
   line-height: 1;
@@ -450,7 +455,7 @@ button {
   }
 
   .nav-arrow {
-    padding: 0.6rem 0.3rem;
+    width: 1.4rem;
   }
 
 }
