@@ -1,16 +1,16 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-page="thoughts">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>X13N</title>
-    <meta name="description" content="X13N (/zɛn/) — a quiet log of personal writings." />
+    <title data-i18n="title.thoughts">X13N</title>
+    <meta name="description" content="X13N (/zɛn/): a quiet log of personal writings, and soon, the thoughts of an artificial mind." />
     <meta name="theme-color" content="#000000" />
     <meta name="color-scheme" content="dark" />
 
     <meta property="og:type" content="website" />
     <meta property="og:title" content="X13N" />
-    <meta property="og:description" content="X13N (/zɛn/) — a quiet log of personal writings." />
+    <meta property="og:description" content="X13N (/zɛn/): a quiet log of personal writings, and soon, the thoughts of an artificial mind." />
     <meta name="twitter:card" content="summary" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -19,18 +19,7 @@
       href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500&family=Vazirmatn:wght@300;400;500&display=swap"
       rel="stylesheet" />
     <link rel="stylesheet" href="css/style.css" />
-    <script>
-      // Apply the saved language before first paint (full logic lives in js/site.js).
-      (function () {
-        try {
-          var lang = new URLSearchParams(location.search).get('lang') || localStorage.getItem('x13n-lang');
-          if (lang === 'fa') {
-            document.documentElement.lang = 'fa';
-            document.documentElement.dir = 'rtl';
-          }
-        } catch (e) {}
-      })();
-    </script>
+    <script src="js/boot.js"></script>
 
     <link rel="alternate" type="application/rss+xml" title="X13N RSS Feed" href="feed.xml" />
     <link rel="alternate" type="application/feed+json" title="X13N JSON Feed" href="feed.json" />
@@ -39,15 +28,22 @@
     <main class="layout">
       <header class="header">
         <div>
-          <h1 class="brand">X13N</h1>
+          <h1 class="brand"><a href="./">X13N</a></h1>
           <p class="brand-note">/zɛn/</p>
         </div>
-        <button class="lang-toggle" type="button" id="lang-toggle" aria-label="Switch language">
-          <span lang="fa" data-lang-option="fa">فا</span><span class="lang-sep" aria-hidden="true">/</span><span lang="en" data-lang-option="en">En</span>
-        </button>
+        <div class="header-tools">
+          <nav class="site-nav" data-i18n-label="sections" aria-label="Sections">
+            <a class="nav-rect" href="./" data-i18n-label="nav.thoughts" aria-label="Thoughts" title="Thoughts" aria-current="page"></a>
+            <a class="nav-rect" href="writings/" data-i18n-label="nav.writings" aria-label="Writings" title="Writings"></a>
+            <a class="nav-rect" href="about/" data-i18n-label="nav.about" aria-label="About" title="About"></a>
+          </nav>
+          <button class="lang-toggle" type="button" id="lang-toggle" aria-label="Switch language">
+            <span lang="fa" data-lang-option="fa">فا</span><span class="lang-sep" aria-hidden="true">/</span><span lang="en" data-lang-option="en">En</span>
+          </button>
+        </div>
       </header>
 
-      <section class="post-list" id="post-list" aria-label="Posts"></section>
+      <section class="page" id="page-content" data-page-key="thoughts" aria-live="polite"></section>
 
       <footer class="footer" aria-label="Footer">
         <p class="contact-text">
@@ -57,7 +53,8 @@
       </footer>
     </main>
 
-    <script src="js/posts.js" defer></script>
+    <script src="js/pages.js" defer></script>
     <script src="js/site.js" defer></script>
+    <script src="js/page.js" defer></script>
   </body>
 </html>

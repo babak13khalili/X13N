@@ -5,7 +5,9 @@ import { fileURLToPath } from 'node:url';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, '..');
 const postsDir = path.join(rootDir, 'posts');
+const contentDir = path.join(rootDir, 'content');
 const outputFile = path.join(rootDir, 'js', 'posts.js');
+const pagesOutputFile = path.join(rootDir, 'js', 'pages.js');
 const rssOutputFile = path.join(rootDir, 'feed.xml');
 const jsonFeedOutputFile = path.join(rootDir, 'feed.json');
 const watchMode = process.argv.includes('--watch');
@@ -94,6 +96,12 @@ function stripInlineMarkdown(value) {
 }
 
 function buildPostUrl(slug) {
+  return `${site.url}/writings/#${encodeURIComponent(slug)}`;
+}
+
+// Posts used to live on the home page. Feed item ids keep that old form so
+// readers don't see every post as new; the home page redirects old links.
+function legacyPostId(slug) {
   return `${site.url}/#${encodeURIComponent(slug)}`;
 }
 
@@ -111,6 +119,7 @@ function feedItems(sortedPosts) {
   return sortedPosts.map((post) => ({
     ...post,
     url: buildPostUrl(post.slug),
+    id: legacyPostId(post.slug),
     summary: buildPostSummary(post.body),
   }));
 }
@@ -126,7 +135,7 @@ function buildRssFeed(items) {
       return `    <item>
       <title>${escapeXml(item.title)}</title>
       <link>${escapeXml(item.url)}</link>
-      <guid>${escapeXml(item.url)}</guid>${pubDate}
+      <guid isPermaLink="false">${escapeXml(item.id)}</guid>${pubDate}
       <description>${escapeXml(item.summary)}</description>
     </item>`;
     })
@@ -153,7 +162,7 @@ function buildJsonFeed(items) {
     feed_url: `${site.url}/feed.json`,
     description: site.description,
     items: items.map((item) => ({
-      id: item.url,
+      id: item.id,
       url: item.url,
       title: item.title,
       content_text: item.body.join('\n\n'),
@@ -165,18 +174,18 @@ function buildJsonFeed(items) {
   return `${JSON.stringify(feed, null, 2)}\n`;
 }
 
-async function readPostFile(file) {
-  const markdown = await readFile(path.join(postsDir, file), 'utf8');
+async function readMarkdownFile(dir, file) {
+  const markdown = await readFile(path.join(dir, file), 'utf8');
   const { metadata, bodyText } = parseFrontmatter(markdown);
   return { metadata, body: splitParagraphs(bodyText) };
 }
 
-// Posts come in pairs that share a base name:
+// Texts come in language pairs that share a base name:
 //   2026-05-03-Breaking-Again.md     -> English
-//   2026-05-03-Breaking-Again.fa.md  -> Persian original (optional)
-// Either file alone is enough; the English file's `written` date wins.
-async function loadPosts() {
-  const files = (await readdir(postsDir)).filter((file) => file.endsWith('.md') && !file.startsWith('_'));
+//   2026-05-03-Breaking-Again.fa.md  -> Persian (optional)
+// Either file alone is enough. Files starting with "_" are templates.
+async function loadBilingual(dir) {
+  const files = (await readdir(dir)).filter((file) => file.endsWith('.md') && !file.startsWith('_'));
 
   const groups = new Map();
   for (const file of files) {
@@ -187,29 +196,54 @@ async function loadPosts() {
     groups.set(baseName, group);
   }
 
-  const posts = await Promise.all(
-    [...groups.entries()].map(async ([baseName, group]) => {
-      const en = group.en ? await readPostFile(group.en) : null;
-      const fa = group.fa ? await readPostFile(group.fa) : null;
-      const primary = en ?? fa;
-
-      const written = en?.metadata.written || fa?.metadata.written || '';
-      const writtenDate = parseWrittenDate(written);
-      const title = primary.metadata.title || titleFromFilename(baseName);
-
-      return {
-        slug: slugFromFilename(baseName),
-        title,
-        written,
-        body: primary.body,
-        fa: fa ? { title: fa.metadata.title || title, body: fa.body } : undefined,
-        publishedAt: writtenDate ? writtenDate.toISOString() : null,
-        sortValue: writtenDate ? writtenDate.getTime() : 0,
-      };
-    }),
+  return Promise.all(
+    [...groups.entries()].map(async ([baseName, group]) => ({
+      baseName,
+      en: group.en ? await readMarkdownFile(dir, group.en) : null,
+      fa: group.fa ? await readMarkdownFile(dir, group.fa) : null,
+    })),
   );
+}
 
-  return posts;
+// The English file's `written` date wins over the Persian one.
+async function loadPosts() {
+  const pairs = await loadBilingual(postsDir);
+
+  return pairs.map(({ baseName, en, fa }) => {
+    const primary = en ?? fa;
+
+    const written = en?.metadata.written || fa?.metadata.written || '';
+    const writtenDate = parseWrittenDate(written);
+    const title = primary.metadata.title || titleFromFilename(baseName);
+
+    return {
+      slug: slugFromFilename(baseName),
+      title,
+      written,
+      body: primary.body,
+      fa: fa ? { title: fa.metadata.title || title, body: fa.body } : undefined,
+      publishedAt: writtenDate ? writtenDate.toISOString() : null,
+      sortValue: writtenDate ? writtenDate.getTime() : 0,
+    };
+  });
+}
+
+// Page texts (content/about.md, content/thoughts.md, ...) keyed by base name.
+async function loadPages() {
+  const pairs = await loadBilingual(contentDir);
+  const pages = {};
+
+  for (const { baseName, en, fa } of pairs) {
+    const primary = en ?? fa;
+    const title = primary.metadata.title || titleFromFilename(baseName);
+    pages[path.basename(baseName, '.md')] = {
+      title,
+      body: primary.body,
+      fa: fa ? { title: fa.metadata.title || title, body: fa.body } : undefined,
+    };
+  }
+
+  return pages;
 }
 
 function compareDescByDate(a, b) {
@@ -222,11 +256,14 @@ function logBuild(count) {
     minute: '2-digit',
     second: '2-digit',
   });
-  console.log(`[${time}] Built ${count.total} posts (${count.persian} with Persian) into js/posts.js, feed.xml, and feed.json`);
+  console.log(
+    `[${time}] Built ${count.total} posts (${count.persian} with Persian) and ${count.pages} pages ` +
+      'into js/posts.js, js/pages.js, feed.xml, and feed.json',
+  );
 }
 
-async function buildPosts() {
-  const posts = await loadPosts();
+async function build() {
+  const [posts, pages] = await Promise.all([loadPosts(), loadPages()]);
 
   const ascending = [...posts].sort((a, b) => a.sortValue - b.sortValue || a.title.localeCompare(b.title));
   const descending = [...posts].sort(compareDescByDate);
@@ -235,38 +272,48 @@ async function buildPosts() {
   const items = feedItems(descending);
 
   const output = `// Generated by scripts/build-posts.mjs\nwindow.X13N_POSTS = ${JSON.stringify(browserPosts, null, 2)};\n`;
+  const pagesOutput = `// Generated by scripts/build-posts.mjs\nwindow.X13N_PAGES = ${JSON.stringify(pages, null, 2)};\n`;
 
   await Promise.all([
     writeFile(outputFile, output, 'utf8'),
+    writeFile(pagesOutputFile, pagesOutput, 'utf8'),
     writeFile(rssOutputFile, buildRssFeed(items), 'utf8'),
     writeFile(jsonFeedOutputFile, buildJsonFeed(items), 'utf8'),
   ]);
 
-  logBuild({ total: browserPosts.length, persian: browserPosts.filter((post) => post.fa).length });
+  logBuild({
+    total: browserPosts.length,
+    persian: browserPosts.filter((post) => post.fa).length,
+    pages: Object.keys(pages).length,
+  });
 }
 
-async function run() {
-  await buildPosts();
+let rebuildTimer;
 
-  if (!watchMode) {
-    return;
-  }
-
-  console.log('Watching posts/ for changes...');
-
-  let rebuildTimer;
-  for await (const event of watch(postsDir)) {
+async function watchDir(dir) {
+  for await (const event of watch(dir)) {
     if (!event.filename || !String(event.filename).endsWith('.md')) {
       continue;
     }
 
     clearTimeout(rebuildTimer);
     rebuildTimer = setTimeout(() => {
-      buildPosts().catch((error) => {
+      build().catch((error) => {
         console.error('Build failed:', error.message);
       });
     }, 120);
   }
+}
+
+async function run() {
+  await build();
+
+  if (!watchMode) {
+    return;
+  }
+
+  console.log('Watching posts/ and content/ for changes...');
+  await Promise.all([watchDir(postsDir), watchDir(contentDir)]);
 }
 
 run().catch((error) => {
