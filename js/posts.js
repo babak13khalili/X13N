@@ -371,5 +371,49 @@ window.X13N_POSTS = [
         "**۱۴۰۵/۰۲/۳۰**\n**۲۳:۰۵**\n**خانه، خرونینگن**"
       ]
     }
+  },
+  {
+    "slug": "2026-12-07-a-not-so-new-path",
+    "title": "A Not-So-New Path",
+    "written": "07-12-2026",
+    "body": [
+      "**December 7, 2026 – Tuesday 12:45**",
+      "For years, I tried to break free.\nFree from myself.\nMy thoughts\nMy uncertainties",
+      "I imagined I would make images.\nWith abstract, tangled, crowded shapes, maybe I could empty out and digest the clutter of my mind.\nMaybe by making moving images, I could give form to the disorder inside me and reach a little inner peace.\nBe emptied.",
+      "I tried.\nI learned different tools.\nI made things.\nI used aimless, unplanned making as a calming, almost meditative process and practice.\nAnd of course, along the way, I also felt a thirst to learn more, to make more complex images and try new techniques, and I kept trying to quench it.",
+      "As if this process itself turned into another chaos, another inner war.",
+      "But the main, important, notable thing was that through all this time, through all these processes, I was still never quenched, never fulfilled.\nI still felt it was not enough, that it did not answer my inner need.\nNone of it brought me that expression and inner release the way it should have.",
+      "Since childhood, I had the passion and excitement of becoming a musician.\nI felt I had to make music, write lyrics, and sing, to truly, properly, precisely express my feelings and my inner world.\nI believed the best path to that inner release was singing!\nMusic!\nA world and an art more powerful, perhaps the most powerful, for creating atmosphere and carrying feeling and thought.\nPoetry.\nTone, voice, and rhythm.\nTo me it was like a miracle, not merely an art.",
+      "I made some attempts.\nIn those teenage years I had dreams, and now and then, alone, I wrote things.\nCertainly inspired by the dominant music of that time, Persian rap!\nBut I was never happy with it.\nI was never satisfied, and mostly I ended up fighting with myself.\nYou have no talent for writing at all!\nAnd a huge fear of judgment: if others read and heard these, what a laughingstock I would become!\nSo on one hand I was deeply eager to grow that way, to get better, to build a way to express myself and master it, and on the other hand I didn't want anyone to know it was me doing these things.",
+      "I got stuck somewhere between a pseudonym and an anonymous identity that might lighten the heavy weight of this fear of being judged and seen, and I never got anywhere on that path!",
+      "Now, more than a year after emigrating, I find myself writing more than making images!\nIf I go a long time without making and publishing an image, I don't feel too bad, but when some time passes since I last wrote, without writing anything new or spending time alone with myself, I become restless!\nAs if I have an unfinished task I must do.",
+      "I am still unsure what I want to do with these writings?!\nOn one hand I am very eager to publish them somewhere and receive opinions, perspectives, and reactions; on the other hand I am completely against exposing the personal sides of my life, my inner and emotional struggles.",
+      "On one hand, over this past year, for various reasons, I have been praised and encouraged many times for my writing, and what for me was merely a talent, an interest, an inner potential, has turned into a real ability. I have more or less come to believe that, it seems, I'm actually not bad at this!",
+      "On the other hand, there is still the exhausting fight with the fear of judgment.\nWrite and publish, and then what?\nWhat is the point at all, and where do I want to get to?",
+      "I have no idea. I am simply drifting in a suspension between enjoying the act itself and imagining what would become of these texts if somehow they were published!",
+      "But in the end, I feel that maybe I have found that way, that tool, for expression.\nNot images\nbut text, and for years I was simply running from this truth!",
+      "**December 7, 2026**\n**13:03**\n**University studio, Groningen**"
+    ],
+    "fa": {
+      "title": "مسیر نه چندان جدید",
+      "body": [
+        "**۱۶ آذر ۱۴۰۵ - سه‌شنبه ۱۲:۴۵**",
+        "سال‌ها برای رهایی تلاش کردم.\nرهایی از خودم.\nافکارم\nابهاماتم",
+        "تصور کردم تصویر بسازم.\nبا اشکال انتزاعی و در هم و شلوغ شاید بتوانم شلوغی ذهنم را تخلیه و هضم کنم.\nشاید بتوانم با ساختن تصویر متحرک به بروز بی نظمی درون خودم بپردازم و قدری به آرامش درونی برسم.\nتخلیه شوم.",
+        "تلاش کردم.\nابزارهای مختلف یادگرفتم.\nساختم.\nاز ساختن‌های بی هدف و بی برنامه به عنوان یک روند و تمرینی آرامش بخش و مراقبه گون استفاده کردم.\nو البته همزمان در مسیر، عطش یادگیری بیشتر و ساخت تصاویر پیچیده تر و تکنیک‌های جدید تجربه کردم و تلاش در سیراب کردنش داشتم.",
+        "گویی خود این روند هم تبدیل به یک آشوب و جنگ درونی دیگری شد.",
+        "اما نکته اصلی و مهم و قابل توجه این بود که، در تمام این مدت و این روند ها همچنان سیراب و ارضا نمی‌شدم.\nهمچنان احساس می‌کردم که این کافی نیست و جواب گو نیاز درونی من نیست.\nهمه‌ی این ها همچنان آن طور که باید و شاید آن بروز و تخلیه درونی را برای من به ارمغان نمیاورند.",
+        "از کودکی شوق و هیجان موزیسین شدن را داشتم.\nحس می‌کردم باید موسیقی بسازم، شعر بنویسم و بخوانم تا به معنای واقعی و درست و دقیق احساسات و درونیات خودم را بروز دهم.\nباور داشتم بهترین راه و مسیر برای آن تخلیه درونی خواندن است!\nموسیقی!\nدنیا و هنری قوی تر و چه بسا قوی ترین به منظور فضا سازی و انتقال احساس و فکر.\nشعر.\nلحن و آوا و ریتم.\nبرایم شبیه معجزه بود نه صرفا هنر.",
+        "تلاش‌هایی کردم.\nدر همان سنین نوجوانی رویاهایی داشتم و گهگداری در خلوت خودم چیزهایی می‌نوشتم.\nقطعا با الهام از نوع موسیقی غالب آن زمان، رپ فارسی!\nاما هیچ گاه خورسند نبودم.\nهیچ گاه راضی بودم و بیشتر با خود درگیر می‌شدم.\nتو اصلا استعدادی در نوشتن نداری!\nو ترس از قضاوت فراوان که اگر دیگرانی این‌ها را بخوانند و بشنوند چقدر مضحکه شان می‌شوم!\nبرای همین از طرفی به شدت مشتاق بودم از آن طریق رشد کنم، بهتر شوم و راهی برای بروز خودم بسازم و در آن خبره شوم و از طرفی هم نمی‌خواستم کسی بداند که این من هستم که دارم این فعالیت‌ها را انجام می‌دهم.",
+        "جایی بین اسم مستعار و هویت ناشناس که شاید بار سنگین این ترس از قضاوت و دیده شدن را کم کند گرفتار شدم و هیچ وقت در آن مسیر راهی از پیش نبردم!",
+        "حالا بعد از بیشتر از یک سال که مهاجرت کرده‌ام، خودم را بیشتر در حال نوشتن میابم به جای ساختن تصویر!\nمدت‌ها اگر تصویری نسازم و منتشر نکنم، خیلی احساس نا خوشایندی پیدا نمی‌کنم اما وقتی چندی از نوشتنم می‌گذرد و مطلب جدیدی ننوشته‌ام و با خودم خلوت نکرده‌ام، بی قرار می‌شوم!\nانگار وظیفه‌ای نا تمام دارم که باید انجام دهم.",
+        "هنوز در ابهام که با این نوشته‌ها چه می‌خواهم بکنم؟!\nاز طرفی بسیار مشتاقم جایی منتشرشان بکنم و نظر و دیدگاه و واکنش دریافت کنم از طرفی کاملا مخالف بروز ابعاد شخصی زندگی، درگیری‌های درونی و احساسی خودم هستم.",
+        "از طرفی در این یک سال اخیر به دلایلی بارها نسبت به توانایی نوشتنم تمجید و تشویق شدم و چیزی که برای صرفا یک استعداد و علاقه و پتانسیل درونی بود، به یک توانایی بلقوه و حقیقی تبدیل شد و به این باور حدودی رسیده‌ام که، گویی واقعا در این کار بد نیستم!",
+        "از طرفی هم همچنان مبارزه طاقت فرسا با ترس از قضاوت.\nبنویسم و منتشر کنم که چه؟\nاصلا مقصود چیست و به کجا می‌خواهم برسم؟",
+        "هیچ نمی‌دانم و صرفا در تعلیقی بین لذت بردن از این عمل و تصور اینکه اگر به نحوی متن‌ها منتشر شوند چه می‌شوند سیر می‌کنم!",
+        "اما در نهایت حس میکنم شاید آن راه و ابزار بروز را پیدا کرده‌ام.\nنه تصویر\nبلکه متن بود و سال‌ها صرفا از این حقیقت فرار می‌کردم!",
+        "**۱۴۰۵/۰۹/۱۶**\n**۱۳:۰۳**\n**استودیو دانشگاه، خرونینگن**"
+      ]
+    }
   }
 ];
