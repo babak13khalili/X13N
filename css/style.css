@@ -121,6 +121,43 @@ button {
   background: var(--accent);
 }
 
+/* < and > on the left and right edges of the main column, centred
+   vertically on screen: previous / next section (wrapping). In RTL the
+   row flips and the browser mirrors the glyphs, so they still point outward. */
+.section-arrows {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  width: calc(min(94vw, 42rem) + 4rem);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.nav-arrow {
+  padding: 0.6rem;
+  color: var(--muted);
+  font-size: 0.8rem;
+  line-height: 1;
+  text-decoration: none;
+  pointer-events: auto;
+  transition: color 0.18s ease;
+}
+
+.nav-arrow:hover {
+  color: var(--text);
+}
+
+.nav-arrow[data-step="prev"]::before {
+  content: "<";
+}
+
+.nav-arrow[data-step="next"]::before {
+  content: ">";
+}
+
 /* Text pages (Thoughts, About) line up with the post titles on Writings. */
 .page {
   flex: 1;
@@ -375,7 +412,7 @@ button {
 
   .post-list {
     padding-block: 0.8rem 0.9rem;
-    padding-inline: 1.35rem 0.8rem;
+    padding-inline: 1.35rem 1.6rem;
   }
 
   .post {
@@ -403,7 +440,16 @@ button {
   }
 
   .page {
-    padding-inline: 2.75rem 0.8rem;
+    padding-inline: 2.75rem 1.6rem;
+  }
+
+  /* No room outside the column on small screens: sit on the screen edges. */
+  .section-arrows {
+    width: 100%;
+  }
+
+  .nav-arrow {
+    padding: 0.6rem 0.3rem;
   }
 
 }
@@ -415,7 +461,8 @@ button {
 
   .post::before,
   .post-summary,
-  .nav-square {
+  .nav-square,
+  .nav-arrow {
     transition: none;
   }
 }

@@ -13,7 +13,7 @@
       contact: 'Contact:',
       toggle: 'Switch to Persian',
       sections: 'Sections',
-      nav: { thoughts: 'Thoughts', writings: 'Writings', about: 'About' },
+      nav: { thoughts: 'Thoughts', writings: 'Writings', about: 'About', prev: 'Previous section', next: 'Next section' },
       title: { thoughts: 'X13N', writings: 'Writings · X13N', about: 'About · X13N' },
     },
     fa: {
@@ -22,7 +22,7 @@
       contact: 'تماس:',
       toggle: 'Switch to English',
       sections: 'بخش‌ها',
-      nav: { thoughts: 'افکار', writings: 'نوشته‌ها', about: 'درباره' },
+      nav: { thoughts: 'افکار', writings: 'نوشته‌ها', about: 'درباره', prev: 'بخش قبلی', next: 'بخش بعدی' },
       title: { thoughts: 'X13N', writings: 'نوشته‌ها · X13N', about: 'درباره · X13N' },
     },
   };
@@ -64,7 +64,7 @@
     for (const element of document.querySelectorAll('[data-i18n-label]')) {
       const label = ui(element.dataset.i18nLabel);
       element.setAttribute('aria-label', label);
-      if (element.tagName === 'A') element.title = label; // hover name for the nav squares
+      if (element.tagName === 'A') element.title = label; // hover name for the nav squares and arrows
     }
 
     if (langToggle) {
