@@ -9,6 +9,7 @@ const outputFile = path.join(rootDir, 'js', 'posts.js');
 const rssOutputFile = path.join(rootDir, 'feed.xml');
 const jsonFeedOutputFile = path.join(rootDir, 'feed.json');
 const watchMode = process.argv.includes('--watch');
+const PERSIAN_SUFFIX = '.fa.md';
 
 const site = {
   title: 'X13N',
@@ -164,22 +165,44 @@ function buildJsonFeed(items) {
   return `${JSON.stringify(feed, null, 2)}\n`;
 }
 
+async function readPostFile(file) {
+  const markdown = await readFile(path.join(postsDir, file), 'utf8');
+  const { metadata, bodyText } = parseFrontmatter(markdown);
+  return { metadata, body: splitParagraphs(bodyText) };
+}
+
+// Posts come in pairs that share a base name:
+//   2026-05-03-Breaking-Again.md     -> English
+//   2026-05-03-Breaking-Again.fa.md  -> Persian original (optional)
+// Either file alone is enough; the English file's `written` date wins.
 async function loadPosts() {
-  const files = (await readdir(postsDir))
-    .filter((file) => file.endsWith('.md') && !file.startsWith('_'))
-    .sort();
+  const files = (await readdir(postsDir)).filter((file) => file.endsWith('.md') && !file.startsWith('_'));
+
+  const groups = new Map();
+  for (const file of files) {
+    const isPersian = file.endsWith(PERSIAN_SUFFIX);
+    const baseName = isPersian ? `${file.slice(0, -PERSIAN_SUFFIX.length)}.md` : file;
+    const group = groups.get(baseName) ?? {};
+    group[isPersian ? 'fa' : 'en'] = file;
+    groups.set(baseName, group);
+  }
 
   const posts = await Promise.all(
-    files.map(async (file) => {
-      const markdown = await readFile(path.join(postsDir, file), 'utf8');
-      const { metadata, bodyText } = parseFrontmatter(markdown);
-      const writtenDate = parseWrittenDate(metadata.written || '');
+    [...groups.entries()].map(async ([baseName, group]) => {
+      const en = group.en ? await readPostFile(group.en) : null;
+      const fa = group.fa ? await readPostFile(group.fa) : null;
+      const primary = en ?? fa;
+
+      const written = en?.metadata.written || fa?.metadata.written || '';
+      const writtenDate = parseWrittenDate(written);
+      const title = primary.metadata.title || titleFromFilename(baseName);
 
       return {
-        slug: slugFromFilename(file),
-        title: metadata.title || titleFromFilename(file),
-        written: metadata.written || '',
-        body: splitParagraphs(bodyText),
+        slug: slugFromFilename(baseName),
+        title,
+        written,
+        body: primary.body,
+        fa: fa ? { title: fa.metadata.title || title, body: fa.body } : undefined,
         publishedAt: writtenDate ? writtenDate.toISOString() : null,
         sortValue: writtenDate ? writtenDate.getTime() : 0,
       };
@@ -199,7 +222,7 @@ function logBuild(count) {
     minute: '2-digit',
     second: '2-digit',
   });
-  console.log(`[${time}] Built ${count} posts into js/posts.js, feed.xml, and feed.json`);
+  console.log(`[${time}] Built ${count.total} posts (${count.persian} with Persian) into js/posts.js, feed.xml, and feed.json`);
 }
 
 async function buildPosts() {
@@ -219,7 +242,7 @@ async function buildPosts() {
     writeFile(jsonFeedOutputFile, buildJsonFeed(items), 'utf8'),
   ]);
 
-  logBuild(browserPosts.length);
+  logBuild({ total: browserPosts.length, persian: browserPosts.filter((post) => post.fa).length });
 }
 
 async function run() {

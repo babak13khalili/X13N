@@ -22,7 +22,7 @@ body {
 
 body {
   color: var(--text);
-  font: 400 1rem/1.5 "IBM Plex Mono", monospace;
+  font: 400 1rem/1.5 "IBM Plex Mono", "Vazirmatn", monospace;
 }
 
 button,
@@ -52,7 +52,35 @@ button {
 }
 
 .header {
+  /* Kept left-to-right in both languages: brand on the left, toggle top right. */
+  direction: ltr;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
   padding: 0.9rem 1rem 0.7rem;
+}
+
+.lang-toggle {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.3rem;
+  padding: 0.1rem 0;
+  color: var(--muted);
+  font-size: 0.74rem;
+  line-height: 1.4;
+}
+
+.lang-toggle .is-active {
+  color: var(--notes-yellow);
+}
+
+.lang-toggle:hover span:not(.is-active):not(.lang-sep) {
+  color: var(--text);
+}
+
+.lang-sep {
+  color: var(--line);
 }
 
 .brand {
@@ -71,7 +99,8 @@ button {
   flex: 1;
   min-height: 0;
   overflow-y: auto;
-  padding: 0.85rem 0.9rem 0.9rem 2rem;
+  padding-block: 0.85rem 0.9rem;
+  padding-inline: 2rem 0.9rem;
   scroll-behavior: smooth;
   scroll-snap-type: y proximity;
   scrollbar-width: thin;
@@ -92,7 +121,7 @@ button {
 
 .post {
   position: relative;
-  padding-left: 1.45rem;
+  padding-inline-start: 1.45rem;
   scroll-snap-align: start;
 }
 
@@ -103,7 +132,7 @@ button {
 .post::before {
   content: "";
   position: absolute;
-  left: 0.5rem;
+  inset-inline-start: 0.5rem;
   top: 0.5rem;
   width: 0.28rem;
   height: 0.28rem;
@@ -119,7 +148,7 @@ button {
 .post::after {
   content: "";
   position: absolute;
-  left: 0.64rem;
+  inset-inline-start: 0.64rem;
   top: 1.2rem;
   bottom: -0.45rem;
   width: 1px;
@@ -133,7 +162,8 @@ button {
 .post-summary {
   list-style: none;
   cursor: pointer;
-  padding: 0.12rem 0 0.18rem 0.32rem;
+  padding-block: 0.12rem 0.18rem;
+  padding-inline: 0.32rem 0;
   transition: background-color 0.18s ease;
 }
 
@@ -178,8 +208,9 @@ button {
 
 .post-content {
   margin-top: 0.45rem;
-  margin-left: 0.32rem;
-  padding: 0.7rem 0 0.1rem 1.55rem;
+  margin-inline-start: 0.32rem;
+  padding-block: 0.7rem 0.1rem;
+  padding-inline: 1.55rem 0;
 }
 
 .post-body {
@@ -199,7 +230,7 @@ button {
   position: absolute;
   top: 0.15rem;
   bottom: 0.15rem;
-  left: -0.95rem;
+  inset-inline-start: -0.95rem;
   width: 1px;
   background: var(--line);
 }
@@ -224,7 +255,8 @@ button {
 }
 
 .footer {
-  padding: 0.7rem 1rem 0.9rem 2rem;
+  padding-block: 0.7rem 0.9rem;
+  padding-inline: 2rem 1rem;
 }
 
 .contact-text,
@@ -241,6 +273,40 @@ button {
   color: var(--text);
 }
 
+/* ---- Persian (right-to-left) ------------------------------------------ */
+
+/* In English mode Persian glyphs (the فا button) fall through to Vazirmatn.
+   In Persian mode Vazirmatn leads so spaces and punctuation are proportional;
+   Latin-only parts (brand, email, English fallback posts) keep Plex Mono. */
+:root[lang="fa"] body {
+  font-family: "Vazirmatn", "IBM Plex Mono", sans-serif;
+}
+
+:root[lang="fa"] .header,
+:root[lang="fa"] .contact-link,
+:root[lang="fa"] [lang="en"] {
+  font-family: "IBM Plex Mono", "Vazirmatn", monospace;
+}
+
+/* English fallback titles stay aligned with the mirrored timeline. */
+:root[dir="rtl"] .post-title[dir="ltr"] {
+  text-align: right;
+}
+
+:root[lang="fa"] .post-title {
+  line-height: 1.5;
+}
+
+:root[lang="fa"] .post-body:not(.is-fallback) {
+  font-size: 0.95rem;
+  line-height: 1.95;
+  hyphens: manual;
+}
+
+:root[lang="fa"] .post-close {
+  text-transform: none;
+}
+
 @media (max-width: 700px) {
   .layout {
     width: 100%;
@@ -248,31 +314,32 @@ button {
   }
 
   .post-list {
-    padding: 0.8rem 0.8rem 0.9rem 1.35rem;
+    padding-block: 0.8rem 0.9rem;
+    padding-inline: 1.35rem 0.8rem;
   }
 
   .post {
-    padding-left: 1.05rem;
+    padding-inline-start: 1.05rem;
   }
 
   .post::before {
-    left: 0.08rem;
+    inset-inline-start: 0.08rem;
   }
 
   .post::after {
-    left: 0.22rem;
+    inset-inline-start: 0.22rem;
   }
 
   .post-content {
-    padding-left: 1.05rem;
+    padding-inline-start: 1.05rem;
   }
 
   .post-body::before {
-    left: -0.7rem;
+    inset-inline-start: -0.7rem;
   }
 
   .footer {
-    padding-left: 1.35rem;
+    padding-inline-start: 1.35rem;
   }
 }
 

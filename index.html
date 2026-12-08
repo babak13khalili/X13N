@@ -16,9 +16,21 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500&family=Vazirmatn:wght@300;400;500&display=swap"
       rel="stylesheet" />
     <link rel="stylesheet" href="css/style.css" />
+    <script>
+      // Apply the saved language before first paint (full logic lives in js/site.js).
+      (function () {
+        try {
+          var lang = new URLSearchParams(location.search).get('lang') || localStorage.getItem('x13n-lang');
+          if (lang === 'fa') {
+            document.documentElement.lang = 'fa';
+            document.documentElement.dir = 'rtl';
+          }
+        } catch (e) {}
+      })();
+    </script>
 
     <link rel="alternate" type="application/rss+xml" title="X13N RSS Feed" href="feed.xml" />
     <link rel="alternate" type="application/feed+json" title="X13N JSON Feed" href="feed.json" />
@@ -26,16 +38,21 @@
   <body>
     <main class="layout">
       <header class="header">
-        <h1 class="brand">X13N</h1>
-        <p class="brand-note">/zɛn/</p>
+        <div>
+          <h1 class="brand">X13N</h1>
+          <p class="brand-note">/zɛn/</p>
+        </div>
+        <button class="lang-toggle" type="button" id="lang-toggle" aria-label="Switch language">
+          <span lang="fa" data-lang-option="fa">فا</span><span class="lang-sep" aria-hidden="true">/</span><span lang="en" data-lang-option="en">En</span>
+        </button>
       </header>
 
       <section class="post-list" id="post-list" aria-label="Posts"></section>
 
       <footer class="footer" aria-label="Footer">
         <p class="contact-text">
-          Contact:
-          <a class="contact-link" href="mailto:X13N.ZEN@gmail.com">X13N.ZEN@gmail.com</a>
+          <span data-i18n="contact">Contact:</span>
+          <a class="contact-link" href="mailto:X13N.ZEN@gmail.com" dir="ltr">X13N.ZEN@gmail.com</a>
         </p>
       </footer>
     </main>
