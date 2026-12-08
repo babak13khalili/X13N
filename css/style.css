@@ -3,9 +3,12 @@
   --text: #f3f3f3;
   --muted: #9a9a9a;
   --line: #4a4a4a;
-  /* Apple Notes–style yellow used for the bullet accents. */
-  --notes-yellow: #ffd60a;
-  --notes-yellow-bright: #ffec4d;
+  /* Accent: cyan, used for bullets, the active nav square and language. */
+  --accent: #64d2ff;
+  --accent-bright: #9ae3ff;
+  /* Previous accent (Apple Notes–style yellow), kept for reference:
+     --accent: #ffd60a;
+     --accent-bright: #ffec4d; */
 }
 
 * {
@@ -38,7 +41,7 @@ button {
 }
 
 :focus-visible {
-  outline: 1px solid var(--notes-yellow-bright);
+  outline: 1px solid var(--accent-bright);
   outline-offset: 2px;
 }
 
@@ -72,7 +75,7 @@ button {
 }
 
 .lang-toggle .is-active {
-  color: var(--notes-yellow);
+  color: var(--accent);
 }
 
 .lang-toggle:hover span:not(.is-active):not(.lang-sep) {
@@ -90,7 +93,7 @@ button {
 
 /* Section nav: one tiny square per page, centred at the bottom. It sticks
    to the bottom of the screen while scrolling long pages, then settles
-   above the footer. White squares; the current page is yellow. */
+   above the footer. Grey squares; the current page is the accent colour. */
 .site-nav {
   position: sticky;
   bottom: 0;
@@ -106,16 +109,16 @@ button {
   display: block;
   width: 0.4rem;
   height: 0.4rem;
-  background: var(--text);
+  background: var(--muted);
   transition: background-color 0.18s ease;
 }
 
 .nav-square:hover {
-  background: var(--notes-yellow-bright);
+  background: var(--text);
 }
 
 .nav-square[aria-current="page"] {
-  background: var(--notes-yellow);
+  background: var(--accent);
 }
 
 /* Text pages (Thoughts, About) line up with the post titles on Writings. */
@@ -192,13 +195,13 @@ button {
   top: 0.5rem;
   width: 0.28rem;
   height: 0.28rem;
-  background: var(--notes-yellow);
+  background: var(--accent);
   transition: background-color 0.18s ease;
 }
 
 .post:hover::before,
 .post[open]::before {
-  background: var(--notes-yellow-bright);
+  background: var(--accent-bright);
 }
 
 .post::after {
