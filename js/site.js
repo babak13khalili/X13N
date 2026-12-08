@@ -64,7 +64,7 @@
     for (const element of document.querySelectorAll('[data-i18n-label]')) {
       const label = ui(element.dataset.i18nLabel);
       element.setAttribute('aria-label', label);
-      if (element.tagName === 'A') element.title = label; // hover name for the nav rectangles
+      if (element.tagName === 'A') element.title = label; // hover name for the nav squares
     }
 
     if (langToggle) {
