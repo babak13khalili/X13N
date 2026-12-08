@@ -221,6 +221,8 @@ async function loadPosts() {
       title,
       written,
       body: primary.body,
+      // Set only for Persian-only posts, so the English view knows the text is Persian.
+      lang: en ? undefined : 'fa',
       fa: fa ? { title: fa.metadata.title || title, body: fa.body } : undefined,
       publishedAt: writtenDate ? writtenDate.toISOString() : null,
       sortValue: writtenDate ? writtenDate.getTime() : 0,
@@ -239,6 +241,7 @@ async function loadPages() {
     pages[path.basename(baseName, '.md')] = {
       title,
       body: primary.body,
+      lang: en ? undefined : 'fa',
       fa: fa ? { title: fa.metadata.title || title, body: fa.body } : undefined,
     };
   }

@@ -311,5 +311,65 @@ window.X13N_POSTS = [
       "But even I couldn’t hear my own voice.\nLet alone anyone else.",
       "**May 18, 2026 – 23:05**\n**Home, Groningen**"
     ]
+  },
+  {
+    "slug": "2026-05-20-weariness-of-unpredictability",
+    "title": "In the Weariness of Unpredictability",
+    "written": "20-05-2026",
+    "body": [
+      "**Wednesday, May 20, 2026 – 12:01**",
+      "It had been a while since I last wrote.\nI couldn't find the time or the right space to sit down and sink into myself.",
+      "Lately, many things, big and small, have happened, and time has passed full of tension and events.\nIt is still passing that way.",
+      "These days I am moving to my new home in Groningen.\nMy second home since I emigrated.\nAlmost exactly like the previous one, but from a different company, with a different contract.\nOnce, I described this process as moving from one cave to another!",
+      "Digesting and facing all these stages, the coming and going, moving my things, buying furniture and household items, was a heavy path, full of mental analysis.\nSometimes enjoyable and exciting, and sometimes deeply exhausting and sad.",
+      "Facing the reality of being forced to go through these stages entirely on my own, alone, was a big and strange blow.\nThis wasn't my first time moving house or buying things for a home, but it was my first time doing it in another country, and completely alone.",
+      "Moments when, from the sheer exhaustion of carrying all my belongings by bicycle, alone, I doubted and reconsidered all my decisions and the whole course of my life.\nHopeless, angry, disheartened",
+      "Or moments when I enjoyed everything: the path moving forward, things taking shape, the excitement of experiencing everything new.",
+      "I experienced strange contradictions, big and small.\nSince childhood, I had envied people whose lives were full of hardship and challenge, who talked about the loneliness and hard toil of their youth, and who have now reached a stage of success, experience, maturity, and even financial comfort.\nThese people always inspired me.",
+      "People who worked very hard from a young age, at unskilled, hard jobs.\nLabor, motorbike delivery, working in cafés and restaurants, and so on\nand who went through strange challenges, big and small, and are now, in middle age, full of lessons, experience, and success.",
+      "I would look at myself and say: this will never be true for me.\nI never did labor work.\nI never had any striking, great hardship or challenge.\nAnd if I did, at least it doesn't register in my own eyes.\nThe eternal problem.",
+      "But in the middle of this moving process, by bicycle, step by step and bag by bag,\nalone,\nand at the same time forced to wrestle with every side of living alone,\ngoing to work and doing my shifts with an aching body and indescribable exhaustion,\nsometimes, during my shifts, on my bicycle, to comfort myself, I would tell myself:",
+      "Think of a future in which you are recounting your own past. You have already gone through all the challenges and hardships that meant so much to you, and they are on your record!\nThe very things that others had gone through, the things that inspired you and that you valued, you are now going through yourself.",
+      "In the middle of this process, several days full of ups and downs, I had a video call with my mother.\nWe were having an ordinary conversation until I found out that they were moving too.\nThey were clearing out the belongings and furniture from the small apartment they had sold last year to pay for my studies and my emigration.\nThe home where I spent several important years.",
+      "I still haven't come to terms with the fact that, to cover the cost of my emigration, that home, and my parents' capital and savings of many, many years, were sold.\nI still haven't accepted that that space, which perhaps I never liked very much, had become so important, so influential, so deep to me, and that I will never again be able to be there or step inside it.",
+      "Last year, before I emigrated, with all this unacceptance and guilt, I had the idea that I would plan things so that at least I would be in my country when that home was cleared out, to help my parents and to have one more chance to say a full goodbye to that space.\nPerhaps that way I would repay my debt to my family to some extent, and by helping them, lighten a little of the mental weight on my own shoulders.\nAs a sign of gratitude.",
+      "I never imagined that after arriving in this country, circumstances would change so much.\nAlmost everything went contrary to what I had predicted.\nContrary to what I had prepared myself for.",
+      "I always think too much, and try too hard to control things and predict them, so that I am ready for everything in advance.\nTo foresee and consider every possibility beforehand, so that whatever happens, I won't be surprised, because I will have already imagined it somewhere in my mind.\nA deliberate process of bringing myself to that famous point of \"See? I told you so!\"",
+      "But, interestingly, life always finds its way to surprise me.\nThings always happen, as if to prove to me how incapable I am of predicting anything.\nIt makes no difference how much I think and calculate.\nI can never be completely ready for the future!\nI am defeated.\nBy myself\nBy life",
+      "I thought I was ready for everything that would happen after emigrating.\nI had predicted, imagined, and considered everything.\nBut these few months passed in a way that proved to me, again and again, that I was not the least bit ready for these moments and events.",
+      "I was not ready to become so caught up in the personal matters of my own life that I would even forget the time had come to clear out the small apartment that was sold to pay for my education!\nI was not ready to be moving into a new home in Groningen myself, at the very time my family was clearing out that place.",
+      "In no way had I foreseen this, or many other things.\nIn no way was I psychologically prepared for any of the events of these past several months.",
+      "Again and again, I lose the game to myself.",
+      "**May 20, 2026**\n**23:05**\n**Home, Groningen**"
+    ],
+    "fa": {
+      "title": "در ملال عدم پیشبینی",
+      "body": [
+        "**۳۰ اردیبهشت ۱۴۰۵ - چهارشنبه ۱۲:۰۱**",
+        "مدتی‌ بود که ننوشته بودم.\nفرصت و فضای مناسب نشستن و غرق شدن در خود را نمیافتم.",
+        "این اواخر اتفاقات ریز و درشت زیادی افتاد و زمان، پر تنش و پر ماجرا سپری شد.\nهمچنان هم همین گونه در حال گذر است.",
+        "این روزها در حال جا به جایی به محل زندگی جدید خود در خرونینگن هستم.\nدومین خانه‌ام بعد از مهاجرتم.\nتقریبا کاملا مشابه خانه سابق اما از شرکت و قراردادی متفاوت.\nیک بار این روند را به عنوان از غاری به غار دیگر تعبیر کردم!",
+        "هضم و رویارویی با تمام این مراحل رفت و آمد، جا به جایی وسایل و خرید اسباب اثاثیه خانه مسیری سنگین و پر از تحلیل فکری بود.\nگاهی لذت بخش و هیجان انگیز و گاهی به شدت خسته کننده و غم انگیز.",
+        "مواجه شدن با حقیقت اجبار به گذر کردن از این مراحل، به طور کاملا انفرادی و به تنهایی ضربه بزرگ و عجیبی بود.\nاین اولین تجربه من از اسباب کشی یا خرید لوازم خانه نبود ولی اولین تجربه انجام آن در کشوری دیگر و کاملا به تنهایی بود.",
+        "لحظاتی که از فرط خستگی به دوش کشیدن تمام وسایل با دوچرخه و به تنهایی به تمام تصمیمات و روند زندگی خودم شک میکردم و بازنگری می‌کردم.\nنا امید، خشمگین، دلسرد",
+        "یا لحظاتی که از پیش رفتن مسیر و روند شکل گیری و هیجان تجربه کردن تمام چیزهای جدید از همه چیز لذت می‌بردم.",
+        "تناقضات عجیب و ریز و درشتی را تجربه کردم.\nاز کودکی نسبت به افرادی که پر از سختی و چالش در زندگی خود بودند، از تنهایی و زحمت فراوان جوانی‌شان تعریف می‌کردند و حال به مرحله‌ای از موفقیت، تجربه و پختگی و حتی شرایط مساعد مالی رسیدند قبطه میخوردم.\nاین شخصیت‌ها همیشه برای من الهام بخش بودند.",
+        "افرادی که از سن کم با سختی فراوان کار کردند، کار‌های غیر تخصصی و سخت.\nکارگری، پیک موتوری، کار در کافه و رستوران و غیره\nو چالش‌های ریز و درشت عجیبی را پشت سر گذاشتند و حالا در میان سالی پر از درس و تجربه و موفقیت هستند.",
+        "به خود نگاه می‌کردم و می‌گفتم این هیچ وقت برای من صدق نخواهد کرد.\nمن کارگری نکردم.\nچالش و سختی چشم‌گیر و بزرگی نداشتم.\nاگرم داشتم حداقل به چشم خودم نمی‌آید.\nمشکل همیشگی.",
+        "اما در میان این پروسه اسباب کشی، با دوچرخه، قدم به قدم و کیف به کیف،\nتنها،\nو همزمان مجبور به دست و پنجه نرم کردن با همه جوانب زندگی به تنهایی بودن،\nسر کار رفتن و شیفت‌ها را انجام دادن با تمام بدن درد و خستگی وصف نشدنی،\nگاهی برای آرامش خاطر خود به حین شیفت‌هایم روی دوچرخه‌ام به خود میگفتم:",
+        "به آینده‌ای فکر کن که از گذشته خودت در حال بازگو کردن هستی، دیگر تمام چالش‌ها و سختی‌هایی که برایت ارزش بودند را سپری کردی و در کارنامه‌ات داری!\nهمان چیزهایی که همیشه سایر افراد که گذرانده بودند و برای تو الهام بخش و ارزشمند بودند، حال خودت هم در حال سپری کردنشان هستی.",
+        "در میان این پروسه پر فراز نشیب چندین روزه، زمانی با مادر خود تماس تصویری داشتم.\nگفت و گوی عادی داشتیم تا اینکه با خبر شدم آن‌ها هم در حال اسباب کشی هستند.\nدر حال تخلیه اسباب و اثاثیه‌ای از آپارتمان کوچکی هستند که سال‌ گذشته برای تامین مخارج تحصیل و مهاجرت من فروخته بودند.\nخانه‌ای که من چندین سال مهم را در آن سپری کردم.",
+        "هنوز با این حقیقت کنار نیامده‌ام که برای تامین نیاز مالی مهاجرت من آن خانه و سرمایه و پس انداز چندین و چند ساله مادر پدر من فروخته شده.\nهنوز نپذیرفتم که آن فضا که شاید خیلی علاقه‌ای به‌ آن نداشتم برایم انقدر مهم و تاثیر گذار و عمیق شده بود و دیگر قادر به حضور و ورود به آن نخواهم بود.",
+        "سال پیش، قبل از مهاجرتم، با تمام این نپذیرفتن‌ها و عذاب وجدان‌ها، این ایده را داشتم که طوری برنامه ریزی می‌کنم که حداقل برای تخلیه آن خانه در کشورم باشم و به مادر پدرم کمک کنم و فرصت دوباره‌ای برای خداحافظی کامل از آن فضا را داشته باشم.\nشاید این طور دین خود را به خانواده‌ام تا حدی ادا کردم و با کمک کردن به آن‌ها اندکی بار روانی بر دوش خودم را سبک تر کنم.\nبه نشانه‌ی تشکر.",
+        "اصلا تصور نمی‌کردم بعد از ورودم به این کشور شرایط انقدر تغییر کند.\nتقریبا همه چیز خلاف چیزی که پیش بینی کرده بودم پیش رفت.\nخلاف چیزی که خودم را برای آن آماده کرده بودم.",
+        "من همیشه بیش از حد فکر می‌کنم و بیش از حد سعی در کنترل امور و پیش بینی امور را دارم تا برای همه چیز از قبل آماده باشم.\nتمام احتمالات را از قبل پیش بینی کنم و در نظر بگیرم تا هر چه شد شگفت زده نشوم و از قبل آن را جایی در ذهنم تصور کرده باشم.\nیک روند عمدی که خود را برسانم به نقطه‌ی معروف دیدی گفتم!",
+        "اما به طرز جالبی زندگی همیشه راه خود را برای شگفت زده کردن من پیدا می‌کند.\nهمیشه اتفاقاتی رخ می‌دهد تا انگار به من ثابت شود که چقدر ناتوان در پیشبینی امور هستم.\nتفاوتی نمی‌کند چقدر فکر کنم و محاسبه کنم.\nمن هیچ وقت نمی‌توانم برای آینده کاملا آماده باشم!\nشکست می‌خورم.\nاز خودم\nاز زندگی",
+        "من فکر می‌کردم برای تمام وقایع بعد از مهاجرت آماده هستم.\nهمه چیز را پیشبینی کردم و تصور کردم و در نظر گرفتم.\nاما این چند ماه طوری گذشت که بارها و بارها به من ثابت شود، من ذره‌ای برای این لحظات و اتفاقات آماده نبودم.",
+        "من آماده نبودم که انقدر درگیر و مشغول امور شخصی زندگی خود بشوم که حتی فراموش کنم که زمان تخلیه آپارتمان کوچکی که برای تامین هزینه‌ تحصیل من فروخته شده بود فرا رسیده!\nمن آماده نبودم که همزمان خود نیز درگیر اسباب کشی به خانه‌ای جدید در خرونینگن باشم و همزمان خانواده‌ام در حال تخلیه آن مکان.",
+        "به هیچ وجه این اتفاق و خیلی از اتفاقات دیگر را پیش بینی نکرده بودم.\nبه هیچ وجه برای هیچ کدام از این اتفاقات چندین ماه گذشته به طور روانی آماده نبودم.",
+        "من بارها و بارها بازی را به خود می‌بازم.",
+        "**۱۴۰۵/۰۲/۳۰**\n**۲۳:۰۵**\n**خانه، خرونینگن**"
+      ]
+    }
   }
 ];

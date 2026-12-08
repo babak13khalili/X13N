@@ -123,17 +123,20 @@
   }
 
   // The title/body to show for a post or page entry in the current language.
-  // In Persian view, an entry without a .fa.md file falls back to English.
+  // If the entry has no text in that language, it shows the language it has:
+  // English for posts without a .fa.md file, Persian for Persian-only posts.
   function localized(entry) {
     if (currentLang === 'fa' && entry.fa) {
       return { lang: 'fa', title: entry.fa.title, body: entry.fa.body, isFallback: false };
     }
-    return { lang: 'en', title: entry.title, body: entry.body, isFallback: currentLang !== 'en' };
+    const lang = entry.lang ?? 'en';
+    return { lang, title: entry.title, body: entry.body, isFallback: lang !== currentLang };
   }
 
-  // Attributes that keep fallback English text left-to-right inside the Persian layout.
+  // Attributes that keep fallback text in its own direction inside the other layout.
   function fallbackAttrs(text) {
-    return text.isFallback ? ` lang="${text.lang}" dir="ltr"` : '';
+    if (!text.isFallback) return '';
+    return ` lang="${text.lang}" dir="${text.lang === 'fa' ? 'rtl' : 'ltr'}"`;
   }
 
   applyLangToDocument();

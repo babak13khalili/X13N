@@ -410,6 +410,24 @@ button {
   text-transform: none;
 }
 
+/* Persian-only posts shown in the English layout: Persian font and
+   spacing, right-to-left text, title still lined up with the timeline. */
+:root[lang="en"] .post-title[lang="fa"],
+:root[lang="en"] .post-body [lang="fa"] {
+  font-family: "Vazirmatn", "IBM Plex Mono", sans-serif;
+}
+
+:root[lang="en"] .post-title[lang="fa"] {
+  line-height: 1.5;
+  text-align: left;
+}
+
+:root[lang="en"] .post-body [lang="fa"] {
+  font-size: 0.95rem;
+  line-height: 1.95;
+  hyphens: manual;
+}
+
 @media (max-width: 700px) {
   .layout {
     width: 100%;
