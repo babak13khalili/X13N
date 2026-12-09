@@ -27,21 +27,27 @@
   <body>
     <main class="layout">
       <header class="header">
-        <div>
+        <div class="header-id">
+          <span class="status-dot" aria-hidden="true"></span>
           <h1 class="brand"><a href="../">X13N</a></h1>
-          <p class="brand-note">/zɛn/</p>
+          <span class="brand-note">/zɛn/</span>
+          <span class="header-status" data-status="writings">writings</span>
         </div>
-        <button class="lang-toggle" type="button" id="lang-toggle" aria-label="Switch language">
-          <span lang="fa" data-lang-option="fa">فا</span><span class="lang-sep" aria-hidden="true">/</span><span lang="en" data-lang-option="en">En</span>
-        </button>
+        <div class="header-end">
+          <button class="lang-toggle" type="button" id="lang-toggle" aria-label="Switch language">
+            <span lang="fa" data-lang-option="fa">فا</span><span class="lang-sep" aria-hidden="true">/</span><span lang="en" data-lang-option="en">En</span>
+          </button>
+        </div>
       </header>
 
       <section class="post-list" id="post-list" aria-label="Posts"></section>
 
       <nav class="site-nav" data-i18n-label="sections" aria-label="Sections">
-        <a class="nav-square" href="../" data-i18n-label="nav.thoughts" aria-label="Thoughts" title="Thoughts"></a>
-        <a class="nav-square" href="../writings/" data-i18n-label="nav.writings" aria-label="Writings" title="Writings" aria-current="page"></a>
-        <a class="nav-square" href="../about/" data-i18n-label="nav.about" aria-label="About" title="About"></a>
+        <a class="nav-link" href="../">Thoughts</a>
+        <span class="nav-sep" aria-hidden="true">·</span>
+        <a class="nav-link" href="../writings/" aria-current="page">Writings</a>
+        <span class="nav-sep" aria-hidden="true">·</span>
+        <a class="nav-link" href="../about/">About</a>
       </nav>
 
       <div class="section-arrows">

@@ -1,14 +1,30 @@
+/* X13N: one terminal-like design language for every page.
+   Text only: no boxes, borders, rules or shapes (apart from the status dot
+   and the typing cursor). Every section shares the same column, the same
+   left edge (--inset) and the same three text sizes:
+     meta  - small dim rows: dates, timestamps, labels, nav, footer
+     text  - body text
+     title - post and page titles */
+
 :root {
   --bg: #000;
   --text: #f3f3f3;
+  --soft: #e8e8e8;
   --muted: #9a9a9a;
-  --line: #4a4a4a;
-  /* Accent: Apple Notes–style yellow, used for bullets, the active nav square and language. */
+  --dim: #5c5c5c;
+  /* Accent: Apple Notes–style yellow, used for the status dot, prompts,
+     status lines, the current section and language. */
   --accent: #ffd60a;
   --accent-bright: #ffec4d;
   /* Previous accent (vivid blue), kept for reference:
      --accent: #1e90ff;
      --accent-bright: #5aafff; */
+
+  --fs-meta: 0.72rem;
+  --fs-text: 0.88rem;
+  --fs-title: 0.95rem;
+  --inset: 1rem;
+  --gap: 1.15rem; /* space between entries */
 }
 
 * {
@@ -40,9 +56,23 @@ button {
   cursor: pointer;
 }
 
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
 :focus-visible {
   outline: 1px solid var(--accent-bright);
   outline-offset: 2px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
 }
 
 .layout {
@@ -54,24 +84,58 @@ button {
   padding: 1rem 0;
 }
 
+/* ---- Header: one status bar, the same on every page -------------------- */
+
 .header {
-  /* Kept left-to-right in both languages: brand on the left, toggle top right. */
+  /* Kept left-to-right in both languages, like a terminal's top line. */
   direction: ltr;
   display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 1rem;
-  padding: 0.9rem 1rem 0.7rem;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 1rem;
+  row-gap: 0.2rem;
+  padding: 0.9rem var(--inset) 1.6rem;
+  color: var(--muted);
+  font-size: var(--fs-meta);
+}
+
+.header-id {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  min-width: 0;
+}
+
+.status-dot {
+  flex: none;
+  align-self: center;
+  width: 0.42rem;
+  height: 0.42rem;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.status-dot.is-awake {
+  animation: blink 1s steps(1) infinite;
+}
+
+.brand {
+  color: var(--text);
+  font-size: 1rem;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+}
+
+.header-end {
+  margin-left: auto;
 }
 
 .lang-toggle {
   display: inline-flex;
   align-items: baseline;
   gap: 0.3rem;
-  padding: 0.1rem 0;
   color: var(--muted);
-  font-size: 0.74rem;
-  line-height: 1.4;
+  font-size: var(--fs-meta);
 }
 
 .lang-toggle .is-active {
@@ -83,42 +147,233 @@ button {
 }
 
 .lang-sep {
-  color: var(--line);
+  color: var(--dim);
 }
 
-.brand a {
-  color: inherit;
-  text-decoration: none;
+/* ---- Shared content pieces -------------------------------------------- */
+
+.page,
+.post-list {
+  flex: 1;
+  padding-inline: var(--inset);
 }
 
-/* Section nav: one tiny square per page, centred at the bottom. It sticks
-   to the bottom of the screen while scrolling long pages, then settles
-   above the footer. Grey squares; the current page is the accent colour. */
+.meta,
+.post-date,
+.term-meta {
+  color: var(--dim);
+  font-size: var(--fs-meta);
+}
+
+.page-title,
+.post-title {
+  color: var(--text);
+  font-size: var(--fs-title);
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+/* "> read", "> close": a terminal prompt instead of a button shape. */
+.prompt {
+  color: var(--muted);
+  font-size: var(--fs-meta);
+  transition: color 0.18s ease;
+}
+
+.prompt::before {
+  content: "> ";
+  color: var(--accent);
+}
+
+/* ---- Thoughts: the terminal ------------------------------------------- */
+
+.terminal {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  height: clamp(22rem, 64vh, 38rem);
+  font-family: "IBM Plex Mono", "Vazirmatn", monospace;
+  font-size: var(--fs-text);
+  line-height: 1.6;
+}
+
+/* New lines are added at the bottom; the page is cleared before it overflows. */
+.term-lines {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.term-line {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.term-meta,
+.term-status,
+.term-print {
+  margin-top: var(--gap);
+}
+
+.term-line:first-child {
+  margin-top: 0;
+}
+
+.term-meta + .term-text {
+  margin-top: 0.1rem;
+}
+
+.term-text {
+  color: var(--text);
+}
+
+.term-text[lang="fa"] {
+  font-family: "Vazirmatn", "IBM Plex Mono", sans-serif;
+  line-height: 1.9;
+}
+
+.term-status,
+.term-print {
+  color: var(--accent);
+  font-size: var(--fs-meta);
+}
+
+.term-cursor {
+  display: inline-block;
+  width: 0.55em;
+  height: 1.05em;
+  margin-inline-start: 0.15em;
+  vertical-align: text-bottom;
+  background: currentColor;
+  animation: blink 0.8s steps(1) infinite;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* ---- Writings: entries in the same rhythm as the terminal -------------- */
+
+.post-list {
+  scroll-behavior: smooth;
+}
+
+.post {
+  scroll-margin-top: 1rem;
+}
+
+.post + .post {
+  margin-top: var(--gap);
+}
+
+.post-summary {
+  display: block;
+  list-style: none;
+  cursor: pointer;
+}
+
+.post-summary::-webkit-details-marker {
+  display: none;
+}
+
+.post-title {
+  margin-top: 0.1rem;
+  transition: color 0.18s ease;
+}
+
+.post-summary:hover .post-title,
+.post[open] .post-title {
+  color: var(--accent-bright);
+}
+
+.post-link {
+  display: inline-block;
+  margin-top: 0.15rem;
+}
+
+.post[open] .post-link {
+  display: none;
+}
+
+.post-summary:hover .post-link,
+.post-close:hover {
+  color: var(--text);
+}
+
+.post-content {
+  margin-top: 0.8rem;
+}
+
+/* ---- Body text (posts and text pages) ---------------------------------- */
+
+.post-body {
+  max-width: 62ch;
+  color: var(--soft);
+  font-size: var(--fs-text);
+  font-weight: 300;
+  line-height: 1.7;
+  hyphens: auto;
+}
+
+.post-body p + p {
+  margin-top: 0.75rem;
+}
+
+.post-body strong {
+  font-weight: 500;
+  color: var(--text);
+}
+
+.post-body em {
+  font-style: italic;
+}
+
+.post-close {
+  margin-top: 0.9rem;
+  text-transform: lowercase;
+}
+
+.page-body {
+  margin-top: 0.8rem;
+}
+
+/* ---- Section nav and arrows ------------------------------------------- */
+
+/* Section names as text, centred at the bottom. It sticks to the bottom
+   of the screen while scrolling long pages, then settles above the footer. */
 .site-nav {
+  /* English section names: same left-to-right order in both languages. */
+  direction: ltr;
   position: sticky;
   bottom: 0;
   z-index: 1;
   display: flex;
   justify-content: center;
+  align-items: baseline;
   gap: 0.55rem;
-  padding: 0.9rem 0 0.7rem;
+  padding: 1rem 0 0.6rem;
   background: var(--bg);
+  font-size: var(--fs-meta);
 }
 
-.nav-square {
-  display: block;
-  width: 0.4rem;
-  height: 0.4rem;
-  background: var(--muted);
-  transition: background-color 0.18s ease;
+.nav-link {
+  color: var(--muted);
+  text-transform: lowercase;
+  transition: color 0.18s ease;
 }
 
-.nav-square:hover {
-  background: var(--text);
+.nav-link:hover {
+  color: var(--text);
 }
 
-.nav-square[aria-current="page"] {
-  background: var(--accent);
+.nav-link[aria-current="page"] {
+  color: var(--accent);
+}
+
+.nav-sep {
+  color: var(--dim);
 }
 
 /* < and > on the left and right edges of the main column, centred
@@ -147,7 +402,6 @@ button {
   color: var(--muted);
   font-size: 0.8rem;
   line-height: 1;
-  text-decoration: none;
   pointer-events: auto;
   transition: color 0.18s ease;
 }
@@ -164,211 +418,19 @@ button {
   content: ">";
 }
 
-/* Text pages (Thoughts, About) line up with the post titles on Writings. */
-.page {
-  flex: 1;
-  padding-block: 0.85rem 0.9rem;
-  padding-inline: 3.77rem 0.9rem;
-}
-
-.page-title {
-  font-size: clamp(0.96rem, 2.4vw, 1.05rem);
-  font-weight: 500;
-  line-height: 1.2;
-}
-
-.page-body {
-  margin-top: 1.1rem;
-}
-
-.page-body::before {
-  display: none;
-}
-
-.brand {
-  font-size: 1.1rem;
-  font-weight: 400;
-  letter-spacing: 0.12em;
-}
-
-.brand-note {
-  margin-top: 0.1rem;
-  color: var(--muted);
-  font-size: 0.72rem;
-}
-
-.post-list {
-  flex: 1;
-  min-height: 0;
-  overflow-y: auto;
-  padding-block: 0.85rem 0.9rem;
-  padding-inline: 2rem 0.9rem;
-  scroll-behavior: smooth;
-  scroll-snap-type: y proximity;
-  scrollbar-width: thin;
-  scrollbar-color: var(--line) transparent;
-}
-
-.post-list::-webkit-scrollbar {
-  width: 0.45rem;
-}
-
-.post-list::-webkit-scrollbar-thumb {
-  background: var(--line);
-}
-
-.post-list::-webkit-scrollbar-track {
-  background: transparent;
-}
-
-.post {
-  position: relative;
-  padding-inline-start: 1.45rem;
-  scroll-snap-align: start;
-}
-
-.post + .post {
-  margin-top: 0.6rem;
-}
-
-.post::before {
-  content: "";
-  position: absolute;
-  inset-inline-start: 0.5rem;
-  top: 0.5rem;
-  width: 0.28rem;
-  height: 0.28rem;
-  background: var(--accent);
-  transition: background-color 0.18s ease;
-}
-
-.post:hover::before,
-.post[open]::before {
-  background: var(--accent-bright);
-}
-
-.post::after {
-  content: "";
-  position: absolute;
-  inset-inline-start: 0.64rem;
-  top: 1.2rem;
-  bottom: -0.45rem;
-  width: 1px;
-  background: var(--line);
-}
-
-.post:last-child::after {
-  display: none;
-}
-
-.post-summary {
-  list-style: none;
-  cursor: pointer;
-  padding-block: 0.12rem 0.18rem;
-  padding-inline: 0.32rem 0;
-  transition: background-color 0.18s ease;
-}
-
-.post-summary::-webkit-details-marker {
-  display: none;
-}
-
-.post-summary:hover {
-  background: #050505;
-}
-
-.post-title {
-  font-size: clamp(0.96rem, 2.4vw, 1.05rem);
-  font-weight: 500;
-  line-height: 1.2;
-}
-
-.post-date,
-.post-link,
-.post-close {
-  color: var(--muted);
-  font-size: 0.74rem;
-}
-
-.post-date {
-  margin-top: 0.12rem;
-}
-
-.post-link {
-  display: inline-block;
-  margin-top: 0.12rem;
-}
-
-.post[open] .post-link {
-  display: none;
-}
-
-.post-summary:hover .post-link,
-.post-close:hover {
-  color: var(--text);
-}
-
-.post-content {
-  margin-top: 0.45rem;
-  margin-inline-start: 0.32rem;
-  padding-block: 0.7rem 0.1rem;
-  padding-inline: 1.55rem 0;
-}
-
-.post-body {
-  position: relative;
-  font-weight: 300;
-  max-width: 62ch;
-  color: #e8e8e8;
-  font-size: 0.92rem;
-  line-height: 1.68;
-  text-align: justify;
-  text-justify: inter-word;
-  hyphens: auto;
-}
-
-.post-body::before {
-  content: "";
-  position: absolute;
-  top: 0.15rem;
-  bottom: 0.15rem;
-  inset-inline-start: -0.95rem;
-  width: 1px;
-  background: var(--line);
-}
-
-.post-body p + p {
-  margin-top: 0.65rem;
-}
-
-.post-body strong {
-  font-weight: 500;
-  color: var(--text);
-}
-
-.post-body em {
-  font-style: italic;
-}
-
-.post-close {
-  margin-top: 0.7rem;
-  padding: 0 0 0.1rem;
-  text-transform: lowercase;
-}
+/* ---- Footer ------------------------------------------------------------ */
 
 .footer {
-  padding-block: 0.7rem 0.9rem;
-  padding-inline: 2rem 1rem;
+  padding: 0.4rem var(--inset) 0.9rem;
 }
 
-.contact-text,
+.contact-text {
+  color: var(--dim);
+  font-size: var(--fs-meta);
+}
+
 .contact-link {
   color: var(--muted);
-  font-size: 0.74rem;
-}
-
-.contact-link {
-  text-decoration: none;
 }
 
 .contact-link:hover {
@@ -379,29 +441,31 @@ button {
 
 /* In English mode Persian glyphs (the فا button) fall through to Vazirmatn.
    In Persian mode Vazirmatn leads so spaces and punctuation are proportional;
-   Latin-only parts (brand, email, English fallback posts) keep Plex Mono. */
+   Latin-only parts (header, terminal, email, English fallback posts) keep
+   Plex Mono. */
 :root[lang="fa"] body {
   font-family: "Vazirmatn", "IBM Plex Mono", sans-serif;
 }
 
 :root[lang="fa"] .header,
+:root[lang="fa"] .terminal,
 :root[lang="fa"] .contact-link,
 :root[lang="fa"] [lang="en"] {
   font-family: "IBM Plex Mono", "Vazirmatn", monospace;
 }
 
-/* English fallback titles stay aligned with the mirrored timeline. */
+/* English fallback titles line up with the Persian ones. */
 :root[dir="rtl"] .post-title[dir="ltr"] {
   text-align: right;
 }
 
 :root[lang="fa"] .post-title,
 :root[lang="fa"] .page-title {
-  line-height: 1.5;
+  line-height: 1.6;
 }
 
 :root[lang="fa"] .post-body:not(.is-fallback) {
-  font-size: 0.95rem;
+  font-size: 0.92rem;
   line-height: 1.95;
   hyphens: manual;
 }
@@ -410,61 +474,38 @@ button {
   text-transform: none;
 }
 
+/* The section names stay in English, in Plex Mono, in both languages. */
+:root[lang="fa"] .site-nav {
+  font-family: "IBM Plex Mono", "Vazirmatn", monospace;
+}
+
 /* Persian-only posts shown in the English layout: Persian font and
-   spacing, right-to-left text, title still lined up with the timeline. */
+   spacing, right-to-left text, title still on the left edge. */
 :root[lang="en"] .post-title[lang="fa"],
 :root[lang="en"] .post-body [lang="fa"] {
   font-family: "Vazirmatn", "IBM Plex Mono", sans-serif;
 }
 
 :root[lang="en"] .post-title[lang="fa"] {
-  line-height: 1.5;
+  line-height: 1.6;
   text-align: left;
 }
 
 :root[lang="en"] .post-body [lang="fa"] {
-  font-size: 0.95rem;
+  font-size: 0.92rem;
   line-height: 1.95;
   hyphens: manual;
 }
 
 @media (max-width: 700px) {
+  :root {
+    /* Leave room for the < > arrows on the screen edges. */
+    --inset: 1.75rem;
+  }
+
   .layout {
     width: 100%;
     padding-top: 0.6rem;
-  }
-
-  .post-list {
-    padding-block: 0.8rem 0.9rem;
-    padding-inline: 1.35rem 1.6rem;
-  }
-
-  .post {
-    padding-inline-start: 1.05rem;
-  }
-
-  .post::before {
-    inset-inline-start: 0.08rem;
-  }
-
-  .post::after {
-    inset-inline-start: 0.22rem;
-  }
-
-  .post-content {
-    padding-inline-start: 1.05rem;
-  }
-
-  .post-body::before {
-    inset-inline-start: -0.7rem;
-  }
-
-  .footer {
-    padding-inline-start: 1.35rem;
-  }
-
-  .page {
-    padding-inline: 2.75rem 1.6rem;
   }
 
   /* No room outside the column on small screens: sit on the screen edges. */
@@ -475,7 +516,6 @@ button {
   .nav-arrow {
     width: 1.4rem;
   }
-
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -483,10 +523,15 @@ button {
     scroll-behavior: auto;
   }
 
-  .post::before,
-  .post-summary,
-  .nav-square,
+  .prompt,
+  .post-title,
+  .nav-link,
   .nav-arrow {
     transition: none;
+  }
+
+  .status-dot.is-awake,
+  .term-cursor {
+    animation: none;
   }
 }

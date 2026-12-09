@@ -8,16 +8,17 @@
 
   const UI_TEXT = {
     en: {
-      readMore: 'Read More',
-      close: 'Close',
+      readMore: 'read',
+      close: 'close',
       contact: 'Contact:',
       toggle: 'Switch to Persian',
       sections: 'Sections',
       nav: { thoughts: 'Thoughts', writings: 'Writings', about: 'About', prev: 'Previous section', next: 'Next section' },
       title: { thoughts: 'X13N', writings: 'Writings · X13N', about: 'About · X13N' },
+      status: { writings: 'writings · {n} entries', about: 'about · a quiet log' },
     },
     fa: {
-      readMore: 'بیشتر بخوانید',
+      readMore: 'خواندن',
       close: 'بستن',
       contact: 'تماس:',
       toggle: 'Switch to English',
@@ -65,6 +66,13 @@
       const label = ui(element.dataset.i18nLabel);
       element.setAttribute('aria-label', label);
       if (element.tagName === 'A') element.title = label; // hover name for the nav squares and arrows
+    }
+
+    // Header status line, e.g. "writings · 12 entries". Like the rest of
+    // the header bar it stays in English in both languages.
+    for (const element of document.querySelectorAll('[data-status]')) {
+      const count = Array.isArray(window.X13N_POSTS) ? window.X13N_POSTS.length : 0;
+      element.textContent = UI_TEXT.en.status[element.dataset.status].replace('{n}', count);
     }
 
     if (langToggle) {

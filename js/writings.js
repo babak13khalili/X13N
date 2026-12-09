@@ -20,14 +20,14 @@
     return `
       <details class="post" id="${slug}" data-post-slug="${slug}">
         <summary class="post-summary">
-          <h2 class="post-title"${attrs}>${escapeHtml(text.title)}</h2>
           <p class="post-date">${escapeHtml(written)}</p>
-          <span class="post-link">${ui('readMore')}</span>
+          <h2 class="post-title"${attrs}>${escapeHtml(text.title)}</h2>
+          <span class="post-link prompt">${ui('readMore')}</span>
         </summary>
 
         <div class="post-content">
           <div class="post-body${text.isFallback ? ' is-fallback' : ''}"><div${attrs}>${renderBody(text.body)}</div></div>
-          <button class="post-close" type="button" data-close-post>${ui('close')}</button>
+          <button class="post-close prompt" type="button" data-close-post>${ui('close')}</button>
         </div>
       </details>
     `;

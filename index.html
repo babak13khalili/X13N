@@ -39,47 +39,32 @@
   <body>
     <main class="layout">
       <header class="header">
-        <div>
+        <div class="header-id">
+          <span class="status-dot is-awake" aria-hidden="true"></span>
           <h1 class="brand"><a href="./">X13N</a></h1>
-          <p class="brand-note">/zɛn/</p>
+          <span class="brand-note">/zɛn/</span>
+          <span class="header-status">awake · mem <span data-term="mem">0</span></span>
         </div>
-        <button
-          class="lang-toggle"
-          type="button"
-          id="lang-toggle"
-          aria-label="Switch language">
-          <span lang="fa" data-lang-option="fa">فا</span
-          ><span class="lang-sep" aria-hidden="true">/</span
-          ><span lang="en" data-lang-option="en">En</span>
-        </button>
+        <div class="header-end">
+          <span class="header-page" data-term="page">p.0001</span>
+        </div>
       </header>
 
-      <section
-        class="page"
-        id="page-content"
-        data-page-key="thoughts"
-        aria-live="polite"></section>
+      <section class="page" aria-label="Thoughts">
+        <div class="terminal" id="terminal" dir="ltr">
+          <p class="visually-hidden">
+            A pretend mind, endlessly rereading fragments of the writings on this site.
+          </p>
+          <div class="term-lines" aria-hidden="true"></div>
+        </div>
+      </section>
 
       <nav class="site-nav" data-i18n-label="sections" aria-label="Sections">
-        <a
-          class="nav-square"
-          href="./"
-          data-i18n-label="nav.thoughts"
-          aria-label="Thoughts"
-          title="Thoughts"
-          aria-current="page"></a>
-        <a
-          class="nav-square"
-          href="writings/"
-          data-i18n-label="nav.writings"
-          aria-label="Writings"
-          title="Writings"></a>
-        <a
-          class="nav-square"
-          href="about/"
-          data-i18n-label="nav.about"
-          aria-label="About"
-          title="About"></a>
+        <a class="nav-link" href="./" aria-current="page">Thoughts</a>
+        <span class="nav-sep" aria-hidden="true">·</span>
+        <a class="nav-link" href="./writings/">Writings</a>
+        <span class="nav-sep" aria-hidden="true">·</span>
+        <a class="nav-link" href="./about/">About</a>
       </nav>
 
       <div class="section-arrows">
@@ -109,8 +94,8 @@
       </footer>
     </main>
 
-    <script src="js/pages.js" defer></script>
+    <script src="js/posts.js" defer></script>
     <script src="js/site.js" defer></script>
-    <script src="js/page.js" defer></script>
+    <script src="js/terminal.js" defer></script>
   </body>
 </html>
