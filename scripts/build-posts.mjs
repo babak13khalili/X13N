@@ -16,8 +16,12 @@ const PERSIAN_SUFFIX = '.fa.md';
 const site = {
   title: 'X13N',
   description: 'New writings published on X13N.',
-  url: 'https://babak13khalili.github.io/X13N',
+  url: 'https://x13n.netlify.app',
 };
+
+// Feed item IDs were made from the first (GitHub Pages) address. They must
+// never change, or feed readers show every post as new again.
+const LEGACY_ID_BASE = 'https://babak13khalili.github.io/X13N';
 
 const FRONTMATTER_RE = /^---\n([\s\S]*?)\n---\n?([\s\S]*)$/;
 const WRITTEN_DATE_RE = /^(\d{2})-(\d{2})-(\d{4})$/;
@@ -102,7 +106,7 @@ function buildPostUrl(slug) {
 // Posts used to live on the home page. Feed item ids keep that old form so
 // readers don't see every post as new; the home page redirects old links.
 function legacyPostId(slug) {
-  return `${site.url}/#${encodeURIComponent(slug)}`;
+  return `${LEGACY_ID_BASE}/#${encodeURIComponent(slug)}`;
 }
 
 function buildPostSummary(body) {
